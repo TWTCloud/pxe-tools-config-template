@@ -5,7 +5,7 @@ set -euo pipefail
 
 validator_commit=8d0936828c94c406254422e859534943422565d8
 validator_sha256=0bcf0cf10f97f3aed0ff9dc45a749db38ad3e2c86d93d1cc47965eb7d64f58bd
-validator_url="https://raw.githubusercontent.com/williamboglietti/pxe-tools/${validator_commit}/app/repository_scope.py"
+validator_url="https://raw.githubusercontent.com/TWTCloud/pxe-tools/${validator_commit}/app/repository_scope.py"
 
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
