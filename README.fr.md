@@ -34,6 +34,11 @@ playbook de chaque rôle (`playbooks`). Un fichier hors de `paths` n'est pas
 récupéré. Le modèle fournit un rôle, `base` : paquets, fuseau horaire, NTP
 (chrony) et mises à jour de sécurité automatiques sur Debian ou Ubuntu.
 
+`ansible_approval_paths` (facultatif) liste, fichier par fichier, les playbooks
+et les fichiers de rôles à approuver quand **Exiger une approbation des sources
+Ansible** est activé dans PXE Tools (désactivé par défaut). Un fichier absent de
+cette liste manque à l'exécution.
+
 ## Brancher le dépôt à PXE Tools
 
 1. Créez votre dépôt depuis ce modèle, en **privé**.
@@ -57,7 +62,7 @@ récupéré. Le modèle fournit un rôle, `base` : paquets, fuseau horaire, NTP
 
 1. Écrivez `playbooks/<rôle>.yml` et son rôle sous `roles/`.
 2. Ajoutez les deux chemins à `paths` et l'association à `playbooks` dans
-   `pxe-tools.json`.
+   `pxe-tools.json`, puis chaque nouveau fichier à `ansible_approval_paths`.
 3. Poussez : le workflow **Check** valide le manifeste avec le validateur de
    PXE Tools, puis lance un contrôle de syntaxe et `ansible-lint`.
 
