@@ -34,6 +34,10 @@ each role (`playbooks`). A file outside `paths` is not fetched. The template
 ships one role, `base`: packages, timezone, NTP (chrony) and automatic
 security updates on Debian or Ubuntu.
 
+`ansible_approval_paths` (optional) lists, file by file, the playbooks and role
+files you approve when **Require approval of Ansible sources** is enabled in
+PXE Tools (off by default). A file missing from this list is absent from the run.
+
 ## Connect it to PXE Tools
 
 1. Create your repository from this template, as **private**.
@@ -54,7 +58,7 @@ security updates on Debian or Ubuntu.
 
 1. Write `playbooks/<role>.yml` and its role under `roles/`.
 2. Add both paths to `paths` and the mapping to `playbooks` in
-   `pxe-tools.json`.
+   `pxe-tools.json`, then each new file to `ansible_approval_paths`.
 3. Push: the **Check** workflow validates the manifest with the PXE Tools
    validator, then runs a syntax check and `ansible-lint`.
 

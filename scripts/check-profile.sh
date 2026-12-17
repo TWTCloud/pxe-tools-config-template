@@ -3,8 +3,8 @@
 # committed HEAD (uncommitted changes are not seen, as on the server).
 set -euo pipefail
 
-validator_commit=8d0936828c94c406254422e859534943422565d8
-validator_sha256=0bcf0cf10f97f3aed0ff9dc45a749db38ad3e2c86d93d1cc47965eb7d64f58bd
+validator_commit=7f4188171a2779d341275643a8d9c04b5a6a570b
+validator_sha256=ed37308df1c39ef1347179f9539bd0451e1750ca0d1ea82015de612a99d4156a
 validator_url="https://raw.githubusercontent.com/TWTCloud/pxe-tools/${validator_commit}/app/repository_scope.py"
 
 work=$(mktemp -d)

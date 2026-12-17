@@ -12,5 +12,13 @@
   ],
   "playbooks": {
     "base": "playbooks/base.yml"
-  }
+  },
+  "ansible_approval_paths": [
+    "playbooks/base.yml",
+    "roles/base/defaults/main.yml",
+    "roles/base/handlers/main.yml",
+    "roles/base/meta/main.yml",
+    "roles/base/tasks/main.yml",
+    "roles/base/templates/chrony-servers.conf.j2"
+  ]
 }
