@@ -9,6 +9,7 @@ permissions:
 
 jobs:
   check:
+    name: CI complete
     # Set the repository variable RUNNER to use your own runner (private repositories).
     runs-on: ${{ vars.RUNNER || 'ubuntu-24.04' }}
     steps:
