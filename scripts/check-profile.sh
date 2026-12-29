@@ -5,7 +5,7 @@ set -euo pipefail
 
 validator_commit=7f4188171a2779d341275643a8d9c04b5a6a570b
 validator_sha256=ed37308df1c39ef1347179f9539bd0451e1750ca0d1ea82015de612a99d4156a
-validator_url="https://raw.githubusercontent.com/TWTCloud/pxe-tools/${validator_commit}/app/repository_scope.py"
+validator_url="https://raw.githubusercontent.com/TWTCloud/twt-deploy/${validator_commit}/app/repository_scope.py"
 
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
