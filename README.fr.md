@@ -64,10 +64,11 @@ cette liste manque à l'exécution.
 2. Ajoutez les deux chemins à `paths` et l'association à `playbooks` dans
    `pxe-tools.json`, puis chaque nouveau fichier à `ansible_approval_paths`.
 3. Poussez : le workflow **Check** valide le manifeste avec le validateur de
-   PXE Tools, puis lance un contrôle de syntaxe et `ansible-lint`.
+   PXE Tools, vérifie la syntaxe des playbooks déclarés, puis lance `ansible-lint`.
 
 En local : `bash scripts/check-profile.sh` (il lit le `HEAD` committé, comme le
-serveur).
+serveur). Si Ansible est installé, ajoutez `--syntax-check` pour vérifier les
+playbooks déclarés dans ce profil.
 
 Le workflow tourne sur `ubuntu-24.04`. Sur un dépôt privé sans minutes de
 runners hébergés, définissez la variable de dépôt `RUNNER` avec l'étiquette de
