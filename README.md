@@ -60,10 +60,11 @@ PXE Tools (off by default). A file missing from this list is absent from the run
 2. Add both paths to `paths` and the mapping to `playbooks` in
    `pxe-tools.json`, then each new file to `ansible_approval_paths`.
 3. Push: the **Check** workflow validates the manifest with the PXE Tools
-   validator, then runs a syntax check and `ansible-lint`.
+   validator, checks the syntax of every mapped playbook, then runs `ansible-lint`.
 
 Check locally with `bash scripts/check-profile.sh` (it reads the committed
-`HEAD`, as the server does).
+`HEAD`, as the server does). With Ansible installed, add `--syntax-check` to
+check the playbooks mapped in that profile.
 
 The workflow runs on `ubuntu-24.04`. On a private repository without hosted
 runner minutes, set the repository variable `RUNNER` to the label of your own
