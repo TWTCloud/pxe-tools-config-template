@@ -16,6 +16,8 @@ echo "${validator_sha256}  $work/repository_scope.py" | sha256sum --check --quie
 python3 -I - "$work" "$PWD" "$@" <<'PY'
 import argparse
 import json
+import os
+from pathlib import Path
 import subprocess
 import sys
 
@@ -26,15 +28,24 @@ parser = argparse.ArgumentParser(prog="bash scripts/check-profile.sh")
 parser.add_argument("--syntax-check", action="store_true", help="check every mapped playbook with Ansible")
 options = parser.parse_args(sys.argv[3:])
 
+work, repository = map(Path, sys.argv[1:3])
+commit = subprocess.check_output(["git", "rev-parse", "--verify", "HEAD"], cwd=repository, text=True).strip()
 try:
-    profile = load_profile(sys.argv[2], "pxe-tools.json")
+    profile = load_profile(repository, "pxe-tools.json", ref=commit)
 except ScopeError as error:
     sys.exit(f"pxe-tools.json is invalid: {error}")
 print(json.dumps({key: profile[key] for key in ("name", "presets_path", "playbooks")}, indent=2), flush=True)
 
 if options.syntax_check:
+    # Ansible must read the playbooks, configuration and roles of the validated commit.
+    snapshot = work / "snapshot"
+    snapshot.mkdir()
+    git_env = dict(os.environ, GIT_INDEX_FILE=str(work / "index"), GIT_WORK_TREE=str(snapshot))
+    subprocess.run(["git", "read-tree", commit], cwd=repository, env=git_env, check=True)
+    subprocess.run(["git", "checkout-index", "--all", f"--prefix={snapshot}/"],
+                   cwd=repository, env=git_env, check=True)
     for playbook in dict.fromkeys(profile["playbooks"].values()):
-        result = subprocess.run(["ansible-playbook", "--syntax-check", "--", playbook])
+        result = subprocess.run(["ansible-playbook", "--syntax-check", "--", playbook], cwd=snapshot)
         if result.returncode:
             sys.exit(result.returncode)
 PY
